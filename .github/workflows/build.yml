@@ -1,0 +1,73 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  build:
+    name: Build release binaries
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-26.04-arm
+          - target: aarch64-apple-darwin
+            os: macos-latest
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Rust
+        run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }} --no-self-update
+
+      - name: Build
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Package | Unix
+        if: runner.os != 'Windows'
+        run: |
+          mkdir .tmp dist
+          cp target/${{ matrix.target }}/release/prism .tmp/
+          cp -r config/ .tmp/
+          if [ "${{ runner.os }}" = "Linux" ]; then cp -r scripts/ .tmp/; fi
+          tar -czf dist/prism-${{ matrix.target }}.tar.gz -C .tmp .
+          sha256sum dist/*.tar.gz > dist/SHA256SUMS-${{ matrix.target }}
+
+      - name: Package | Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path .tmp, dist | Out-Null
+          Copy-Item "target\${{ matrix.target }}\release\prism.exe" .tmp\
+          Copy-Item -Recurse config .tmp\config
+          Compress-Archive -Path .tmp\* -DestinationPath "dist\prism-${{ matrix.target }}.zip"
+          $hash = (Get-FileHash "dist\prism-${{ matrix.target }}.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  prism-${{ matrix.target }}.zip" | Out-File -Encoding ascii "dist\SHA256SUMS-${{ matrix.target }}"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: prism-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error

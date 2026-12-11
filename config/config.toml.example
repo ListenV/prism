@@ -1,0 +1,38 @@
+# HTTP 代理监听地址；注释掉则不启动 HTTP 代理
+http_listen = "0.0.0.0:7890"
+
+# 透明代理监听端口（Linux专用）；注释掉则不启动透明代理
+# 透明代理需要 root 或 CAP_NET_ADMIN，并用 scripts/common.sh 引流
+# 内部固定绑定 [::]:端口，以单 socket 双栈同时接收 IPv4 与 IPv6 流量
+#tproxy_port = 7893
+
+# 可选:日志等级 off / error / warn / info / debug / trace，省略默认 info
+#log_level = "debug"
+
+# 上游连接使用的 SO_MARK，必须与 scripts/common.sh 里的 AGENT_MARK 一致；
+# 用于让 nft 规则放行代理自身流量，避免透明代理回环。0 表示不设置（不启用透明代理时可保持 0）
+fwmark = 0x7891
+
+# 信任系统DNS
+#trust_system_dns = true
+
+# ---------- tls-rf:TLS 记录分片参数(对所有命中规则的连接统一生效)----------
+# records: 把 ClientHello 拆成几条 TLS record;1 表示保持单条 record
+# segments: 把最终数据拆成几个 TCP 分段发送;1 表示一次性写出
+#           records 与 segments 同时为 1 时等同原样转发
+# interval_ms: 相邻分段之间的等待毫秒数,0 表示不等待
+# mod_minor_ver: 记录层版本 0x0301 改为 0x0304(第 3 字节改成 0x04)
+# header_split: 第一条 record 在握手头内部断开,让握手长度字段成为下一条 record 的开头
+# alt_record_ver: 第一条 record 用 0x0303,其余用 0x0301(优先于 mod_minor_ver)
+# oob / oobex: TCP 紧急数据(MSG_OOB),暂未实现,只能为 false
+[tls_rf]
+records = 4
+segments = 1
+interval_ms = 50
+mod_minor_ver = true
+
+# ---------- 匹配规则 ----------
+# 规则文件为纯文本,一行一条,# 开头的行视为注释
+# 格式: domain,domain|ip  (|ip 可省略,省略时使用系统 DNS)
+# 命中规则后统一拆分 ClientHello 记录再转发(参数见上方 [tls_rf])
+rules_file = "config/rules.txt"

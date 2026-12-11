@@ -1,0 +1,303 @@
+# 匹配规则:一行一条，# 开头的行会被忽略
+# 格式: domain,domain|ip
+#   - 多个域名用逗号分隔
+#   - ip为可选，省略时使用操作系统 DNS 给出的 IP
+# 规则：
+#   - 普通域名匹配自身及其所有子域名(abc.com 匹配 abc.com/a.abc.com/b.abc.com)
+#   - *.example.com 只匹配其所有子域名,不含 example.com 本身
+#   - 多条规则同时命中时以最具体的为准(有 a.abc.com 的独立配置时优先用它)
+
+##### 使用Cloudflare服务器的域名 #####
+
+# Cloudflare
+workers.dev
+
+# Twitter
+x.com,twimg.com,twitter.com|172.64.229.211
+t.co
+grok.com
+
+# pixiv
+pixiv.org,pixiv.net,pximg.net
+
+# Discord
+discord.com
+discordapp.com
+discordapp.net
+discord.gg
+
+
+matrix.org
+
+apkmirror.com
+assets.chapturist.com
+workers.bsky.app
+ip.bsky.app
+chonglangtv.org
+civitai.com
+perplexity.ai
+mistral.ai
+felo.ai
+
+www.dlsite.com
+appledaily.com
+z-lib.help
+fanbox.cc
+v2ex.com
+linux.do
+gfw.report
+wallhaven.cc
+substack.com
+south-plus.net
+sinyalee.com
+e621.net
+e-hentai.org
+gelbooru.com
+exhentai.org
+hanime1.me
+
+# 验证码
+hcaptcha.com
+
+v2.hysteria.network
+misskey.io
+nhentai.net
+konachan.com
+danbooru.donmai.us
+asmhentai.com
+iwara.tv
+loverslab.com
+medium.com
+pincong.rocks
+hentaiverse.org
+xhamster.com
+xhamster42.desi
+xhamster.desi
+checkgfw.com
+suno.com
+economist.com
+dissentmagazine.org
+puck.news
+one.one.one.one
+shadowsocks.org
+grokipedia.com
+moon.fm
+bignewsnetwork.com
+journals.sagepub.com
+foreignpolicy.com
+itch.io
+dnschecker.org
+cloudflare-dns.com
+tgstat.com
+www.science.org
+geph.io
+sagernet.org
+bgm.tv
+piped.video
+imagedelivery.net
+gitbook.io
+trycloudflare.com
+greasyfork.org
+sourceforge.net
+kotaku.com
+polymarket.com
+anthropic.com
+
+# jsdelivr
+jsdelivr.net,cdn.jsdelivr.net
+
+#
+spotify.com
+scdn.co
+
+###### Google（备用IP 8.137.102.117） ######
+google.com,google.cn,google.com.hk,google.com.jp,google.co.jp,googleapps.com,google.dev,goo.gl|47.102.115.14
+gmail.com,chrome.com,chromebook.com,*.android.com,androidtv.com|47.102.115.14
+googleapis.com,withgoogle.com,gstatic.com,googleusercontent.com|47.102.115.14
+googleearth.com,blogger.com,blogspot.com,blogblog.com,g.co,schema.org|47.102.115.14
+tensorflow.org,google.at,get.app,webrtc.org,*.google,googledrive.com|47.102.115.14
+doc.new,sheet.new,slide.new,form.new,site.new,keep.new,cal.new,website.new|47.102.115.14
+
+# Google gemini
+gemini.google.com,gemini.google|47.102.115.14
+
+deepmind.com,deepmind.google|216.239.32.21
+kstatic.googleusercontent.com|35.241.11.240
+waze.com|130.211.9.172
+blog.google
+
+# Android
+#android.com,androidify.com|64.233.188.102
+
+# Youtube
+youtube.com,ytimg.com,ggpht.com,youtu.be,youtube-nocookie.com|47.102.115.14
+googlevideo.com
+
+###### Meta ######
+meta.com,meta.ai
+
+# FaceBook
+facebook.com
+fbcdn.net
+facebook.net
+fb.watch
+fbsbx.com
+
+# Instagram
+instagram.com
+cdninstagram.com
+ig.me
+instagr.am
+
+# Threads
+threads.net,threads.com
+
+# Whatsapp
+whatsapp.com,whatsapp.net
+whatsapp.biz,bintray.com
+
+###### Micosoft ######
+
+# Onedrive
+onedrive.live.com
+onedrive.com
+
+###### Develop ######
+
+# Github
+github.com,gist.github.com,uploads.github.com,alive.github.com|20.27.177.113
+pages.github.com,docs.github.com,*.github.io,*.githubusercontent.com|146.75.48.133
+api.github.com,lfs.github.com|20.205.243.168
+codeload.github.com|20.205.243.165
+*.githubassets.com|185.199.110.154
+central.github.com,classroom.github.com,education.github.com,enterprise.github.com|20.27.177.113
+community.github.com,copilot.github.com,redirect.github.com|140.82.114.17
+huggingface.co
+github.dev
+githubapp.com
+
+# Docker
+hub.docker.com,docker.io
+
+# Jetbrains
+jetbrains.com,jetbrains.net,jetbrains.org,jetbrains.io
+intellij.com,intellij.net,intellij.org,jetbrains.ai
+jetbrains.space,jetbrains.team,kotlinconf.com,kotlinlang.org
+datalore.io,grazie.ai
+
+# Vercel
+vercel.app,vercel.blog,vercel.com,vercel.events,vercel.link
+vercel.live,vercel.pub,vercel.sh,vercel.store
+
+f-droid.org
+gitlab.com
+gravatar.com
+
+###### Game ######
+
+xbox.com
+roblox.com
+
+# Steam
+steampowered.com
+steamcommunity.com
+steamstatic.com
+steamusercontent.com
+steam-chat.com
+steam-api.com
+steam.tv
+
+###### Others ######
+
+# Telegram
+telegram.org,telegram.me,t.me,cdn-telegram.org,telesco.pe,tg.dev,telegra.ph|149.154.161.145
+
+# Reddit
+redd.it
+reddit.com
+redditmedia.com
+redditstatic.com
+
+tumblr.com
+# Quora
+quora.com
+# 领英
+linkedin.com
+# DuckDuckGo
+duckduckgo.com
+
+# TODO
+fandom.com
+nexusmods.com,nexus-cdn.com
+mod.io,modcdn.io
+
+pinterest.com,pinimg.com,
+pinterest.jp
+pinterest.kr
+pinterest.info
+
+artstation.com
+
+imgur.com
+twitch.tv
+stoarge.live.com
+
+# mega
+# dropbox
+
+
+
+# 维基百科
+mediawiki.org
+wikibooks.org
+wikidata.org
+wikifunctions.org
+wikimedia.org
+wikinews.org
+wikipedia.org
+wikiquote.org
+wikisource.org
+wikiversity.org
+wikivoyage.org
+wiktionary.org
+
+# AI
+chatgpt.com
+arena.ai
+openai.com
+x.ai
+poe.com
+character.ai
+claude.ai
+
+# XVideos
+xvideos.com,xvideos-cdn.com,xnxx.com,xvideos.red
+# Pornhub
+pornhub.com
+
+# Binance （TODO）
+appsflayer.com
+binance.cloud
+binance.com
+binance.me
+binancecnt.com
+binancefuture.com
+bnappzh.co
+bnbstatic.com
+bnbzh.ac
+bntrace.com
+saasexch.cc
+saasexch.com
+
+#
+bangumi.tv
+# 蜜柑计划
+mikanani.me
+
+# Archive
+archive.org
+archive.ph
+archive.today
+archive.li
+archive-it.org
+archiveofourown.org

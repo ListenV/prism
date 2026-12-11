@@ -1,0 +1,41 @@
+[Unit]
+Description=Prism HTTP Proxy
+# 透明代理：先启动本服务，再执行 sudo ./scripts/common.sh start
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/prism
+ExecStart=/opt/prism/prism
+Restart=on-failure
+RestartSec=3
+
+LimitNOFILE=65535
+
+# ---- 安全加固（root 与普通用户运行均适用）----
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+# 只允许 TCP 所需的 AF_INET/AF_INET6；DNS 若走 nscd / systemd-resolved 需 AF_UNIX
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+# 透明代理需要 IP_TRANSPARENT 与 SO_MARK，均属于 CAP_NET_ADMIN。
+# 默认以 root 运行最简单；推荐改用专用非 root 用户并只授予该能力：
+#User=proxy
+#AmbientCapabilities=CAP_NET_ADMIN
+#CapabilityBoundingSet=CAP_NET_ADMIN
+# 若把监听端口改成 <1024，还需一并授予 CAP_NET_BIND_SERVICE。
+
+[Install]
+WantedBy=multi-user.target
